@@ -6,8 +6,8 @@ Basic Installation
 
    The following shell commands:
 
-     test -f Configure || ./bootstrap
-     ./Configure
+     test -f configure || ./bootstrap
+     ./configure
      make
      make install
 
