@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 #
 # argtest -- test lsof arguments for stack overflows
 #

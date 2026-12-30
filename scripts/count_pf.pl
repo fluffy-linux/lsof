@@ -1,4 +1,4 @@
-#!/usr/bin/perl
+#!/sw/perl/bin/perl
 #
 # count_pf.pl    -- run lsof in repeat mode and count processes and
 #		    files

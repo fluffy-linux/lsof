@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/sw/bash/bin/bash
 #
 # Mksrc -- make Darwin libproc-based lsof source files
 #

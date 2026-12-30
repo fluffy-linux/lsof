@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 #
 # install-lsof <revision> -- install lsof <revision>
 

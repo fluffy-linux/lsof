@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/sw/bash/bin/bash
 source tests/common.bash
 
 # Skip if python3 not available (needed for JSON validation)

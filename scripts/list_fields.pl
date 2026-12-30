@@ -1,4 +1,4 @@
-#!/usr/bin/perl
+#!/sw/perl/bin/perl
 #
 # list_fields.pl   -- sample Perl script to list lsof full field output
 #		      (i.e., -F output without -0)

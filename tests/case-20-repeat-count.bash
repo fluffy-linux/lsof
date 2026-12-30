@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/sw/bash/bin/bash
 source tests/common.bash
 # need gnu grep for -e in solaris
 export PATH=/usr/gnu/bin:$PATH

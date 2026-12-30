@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/sw/bash/bin/bash
 #
 # Mksrc - make Linux source files for /proc-based lsof
 #

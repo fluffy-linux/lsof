@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 #
 # CkTestDB -- see if this dialect is has been tested
 #

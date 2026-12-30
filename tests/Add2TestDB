@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 #
 # Add2TestDB -- add the current test to the lsof test suite DB
 #

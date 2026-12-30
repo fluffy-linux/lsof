@@ -1,4 +1,4 @@
-#!/usr/bin/perl
+#!/sw/perl/bin/perl
 #
 # list_NULf.pl    -- sample Perl 5 script to list lsof NUL-terminated
 #		     full field output (i.e., -F0 output)

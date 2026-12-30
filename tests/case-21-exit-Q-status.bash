@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/sw/bash/bin/bash
 # See https://github.com/lsof-org/lsof/issues/128
 source tests/common.bash
 

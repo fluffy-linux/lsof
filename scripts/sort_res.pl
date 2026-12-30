@@ -1,4 +1,4 @@
-#!/usr/bin/perl
+#!/sw/perl/bin/perl
 # sort_res.pl - Script to group & sort lsof output by resource
 #
 # Copyright (c) 2004, 2005 - Fabian Frederick <fabian.frederick@gmx.fr>

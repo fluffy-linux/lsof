@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/sw/bash/bin/bash
 source tests/common.bash
 
 TARGET=$tcasedir/pidfd

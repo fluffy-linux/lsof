@@ -1,4 +1,4 @@
-#!/usr/bin/perl
+#!/sw/perl/bin/perl
 #
 # shared.pl    -- sample Perl 5 script to list processes that share
 #		  file descriptors or files, using `lsof +ffn -F..."

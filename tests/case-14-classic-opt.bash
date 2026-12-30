@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 
 name=$(basename $0 .bash)
 lsof=$1

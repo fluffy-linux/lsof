@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/sw/bash/bin/bash
 source tests/common.bash
 
 MQUEUE_MNTPOINT=/tmp/$$

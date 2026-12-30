@@ -1,4 +1,4 @@
-#!/usr/bin/perl
+#!/sw/perl/bin/perl
 #
 # watch_a_file.pl   -- use lsof -F output to watch a specific file
 #		       (or file system)

@@ -1,4 +1,4 @@
-#!/usr/bin/perl
+#!/sw/perl/bin/perl
 #
 # idrlogin.pl    -- sample Perl 5 script to identify the network source of a
 #		    network (remote) login via rlogind, sshd, or telnetd

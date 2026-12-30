@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 #
 # Inventory -- take an inventory of the lsof distribution's 00MANIFEST
 

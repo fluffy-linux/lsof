@@ -1,4 +1,4 @@
-#!/usr/bin/perl
+#!/sw/perl/bin/perl
 ###################################################################
 # identd.pl    : An implementation of RFC 1413 Ident Server
 #                using Vic Abell's lsof.
