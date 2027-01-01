@@ -1602,6 +1602,8 @@ int enter_network_address(struct lsof_context *ctx, /* context */
         if (!*wa)
             break;
     }
+    if (n.proto)
+        (void)free((FREE_P *)n.proto);
     if (sn)
         (void)free((FREE_P *)sn);
     if (hn)
@@ -1627,18 +1629,6 @@ static int enter_nwad(struct lsof_context *ctx, /* context */
     static int na = 0;
     struct nwad nc;
     struct nwad *np;
-    /*
-     * Allocate space for the argument specification.
-     */
-    if (strlen(s)) {
-        if (!(n->arg = mkstrcpy(s, (MALLOC_S *)NULL))) {
-            (void)fprintf(stderr, "%s: no space for Internet argument: -i ",
-                          Pn);
-            safestrprt(s, stderr, 1);
-            Error(ctx);
-        }
-    } else
-        n->arg = (char *)NULL;
     /*
      * Loop through all hostent addresses.
      */
@@ -1689,6 +1679,17 @@ static int enter_nwad(struct lsof_context *ctx, /* context */
          * Construct and link the address specification.
          */
         *np = nc;
+        /*
+         * (Strings of its own: lsof_destroy() frees them with each.)
+         */
+        np->arg = np->proto = (char *)NULL;
+        if ((*s && !(np->arg = mkstrcpy(s, (MALLOC_S *)NULL))) ||
+            (nc.proto && !(np->proto = mkstrcpy(nc.proto, (MALLOC_S *)NULL)))) {
+            (void)fprintf(stderr, "%s: no space for Internet argument: -i ",
+                          Pn);
+            safestrprt(s, stderr, 1);
+            Error(ctx);
+        }
         np->sport = sp;
         np->eport = ep;
         np->f = 0;
