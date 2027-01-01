@@ -15656,8 +15656,7 @@ else
 printf "%s\n" "yes" >&6; }
 
 		CFLAGS="$CFLAGS $LIBTIRPC_CFLAGS"
-		LIBS="$LIBS $LIBTIRPC_LIBS"
-		with_libtirpc=yes
+				with_libtirpc=yes
 
 fi
 

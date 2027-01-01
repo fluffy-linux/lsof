@@ -34,4 +34,8 @@
 #    include "lsof.h"
 #    include "proto.h"
 
+#    if !defined(HASNORPC_H)
+extern const char *open_portmap(void);
+#    endif /* !defined(HASNORPC_H) */
+
 #endif

@@ -200,6 +200,44 @@ static void json_print_ulong(int *sep, const char *key, unsigned long val) {
 
 #if !defined(HASNORPC_H)
 /*
+ * libtirpc is opened when +M asks for the portmapper: nothing else of lsof
+ * needs it.
+ */
+#    include <dlfcn.h>
+
+/* https://uapi-group.org/specifications/specs/elf_dlopen_metadata/ */
+#    define TIRPC_SONAME "libtirpc.so.3"
+#    define TIRPC_NOTE                                                         \
+        "[{\"feature\":\"portmap\","                                           \
+        "\"description\":\"Names of ports registered with the portmapper\","   \
+        "\"priority\":\"recommended\",\"soname\":[\"" TIRPC_SONAME "\"]}]"
+static const struct {
+    uint32_t namesz, descsz, type;
+    char vendor[4];
+    char json[sizeof(TIRPC_NOTE)];
+} tirpc_note __attribute__((used, aligned(4), section(".note.dlopen"))) = {
+    4, sizeof(TIRPC_NOTE), 0x407c0c0a, "FDO", TIRPC_NOTE};
+
+static __typeof__(clnt_create) *dl_clnt_create;
+static __typeof__(getrpcbynumber) *dl_getrpcbynumber;
+static __typeof__(xdr_pmaplist) *dl_xdr_pmaplist;
+static __typeof__(xdr_void) *dl_xdr_void;
+
+/*
+ * open_portmap() -- open libtirpc; NULL, or why it can't be used
+ */
+const char *open_portmap(void) {
+    void *lib = dlopen(TIRPC_SONAME, RTLD_NOW);
+
+    if (!lib || !(dl_clnt_create = dlsym(lib, "clnt_create")) ||
+        !(dl_getrpcbynumber = dlsym(lib, "getrpcbynumber")) ||
+        !(dl_xdr_pmaplist = dlsym(lib, "xdr_pmaplist")) ||
+        !(dl_xdr_void = dlsym(lib, "xdr_void")))
+        return dlerror();
+    return NULL;
+}
+
+/*
  * fill_portmap() -- fill the RPC portmap program name table via a conversation
  *		     with the portmapper
  *
@@ -283,14 +321,14 @@ static void fill_portmap(struct lsof_context *ctx) {
      */
 
 #    if defined(CAN_USE_CLNT_CREATE)
-    if (!(c = clnt_create("localhost", PMAPPROG, PMAPVERS, "tcp")))
+    if (!(c = dl_clnt_create("localhost", PMAPPROG, PMAPVERS, "tcp")))
 #    else  /* !defined(CAN_USE_CLNT_CREATE) */
     if (!(c = clnttcp_create(&ia, PMAPPROG, PMAPVERS, &s, 0, 0)))
 #    endif /* defined(CAN_USE_CLNT_CREATE) */
 
         return;
-    if (clnt_call(c, PMAPPROC_DUMP, XDR_VOID, NULL, XDR_PMAPLIST, (caddr_t)&p,
-                  tm) != RPC_SUCCESS) {
+    if (clnt_call(c, PMAPPROC_DUMP, (xdrproc_t)dl_xdr_void, NULL,
+                  (xdrproc_t)dl_xdr_pmaplist, (caddr_t)&p, tm) != RPC_SUCCESS) {
         clnt_destroy(c);
         return;
     }
@@ -324,7 +362,7 @@ static void fill_portmap(struct lsof_context *ctx) {
          * Save the registration name or number.
          */
         cp = (char *)NULL;
-        if ((r = (struct rpcent *)getrpcbynumber(p->pml_map.pm_prog))) {
+        if ((r = (struct rpcent *)dl_getrpcbynumber(p->pml_map.pm_prog))) {
             if (r->r_name && strlen(r->r_name))
                 cp = r->r_name;
         }

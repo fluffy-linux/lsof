@@ -717,6 +717,14 @@ int main(int argc, char *argv[]) {
 #if !defined(HASNORPC_H)
         case 'M':
             FportMap = (GOp == '+') ? 1 : 0;
+            if (FportMap) {
+                const char *reason = open_portmap();
+
+                if (reason) {
+                    (void)fprintf(stderr, "%s: +M: %s\n", Pn, reason);
+                    err = 1;
+                }
+            }
             break;
 #endif /* !defined(HASNORPC_H) */
 

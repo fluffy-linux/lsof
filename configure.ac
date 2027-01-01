@@ -290,7 +290,7 @@ AC_ARG_WITH(libtirpc, AS_HELP_STRING([--with-libtirpc],
 AS_IF([test "x$with_libtirpc" != xno], [
 	PKG_CHECK_MODULES([LIBTIRPC], [libtirpc], [
 		CFLAGS="$CFLAGS $LIBTIRPC_CFLAGS"
-		LIBS="$LIBS $LIBTIRPC_LIBS"
+		dnl src/print.c opens it: nothing links it
 		with_libtirpc=yes
 	], [
 		AS_IF([test "x$with_libtirpc" = xyes], [
